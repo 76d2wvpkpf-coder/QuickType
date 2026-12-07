@@ -109,7 +109,7 @@ extension View {
     /// Liquid Glass where the system has it, a plain translucent shape before.
     @ViewBuilder
     func glassBackground(in shape: some Shape) -> some View {
-        if #available(iOS 26, *) {
+        if #available(iOS 26, macOS 26, *) {
             glassEffect(.regular, in: shape)
         } else {
             background(.white.opacity(0.18), in: shape)

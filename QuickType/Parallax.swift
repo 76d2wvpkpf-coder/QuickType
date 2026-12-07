@@ -1,16 +1,36 @@
 import SwiftUI
+#if os(iOS)
 import CoreMotion
+#endif
 
 /// How far the phone is tilted, from -1 to 1 on each side. Layers move against it, by their own depth.
 @Observable
 final class Parallax {
     private(set) var tilt = CGSize.zero
 
+    #if os(iOS)
     private let motion = CMMotionManager()
+    #endif
     private var baseline: (roll: Double, pitch: Double)?
     /// Tilt, in radians, that counts as the full range.
     private static let range = 0.35
 
+    #if os(macOS)
+    /// Where the pointer is inside the window, and the window's size.
+    var areaSize = CGSize.zero
+    var pointer: CGPoint? {
+        didSet {
+            guard let pointer, areaSize.width > 0, areaSize.height > 0 else { tilt = .zero; return }
+            let x = max(-1, min(1, (pointer.x / areaSize.width - 0.5) * 2))
+            let y = max(-1, min(1, (pointer.y / areaSize.height - 0.5) * 2))
+            // Softer than the pointer itself, so the layers glide.
+            withAnimation(.smooth(duration: 0.5)) { tilt = CGSize(width: x, height: y) }
+        }
+    }
+
+    func start() {}
+    func stop() { tilt = .zero }
+    #else
     func start() {
         stop()
         // Without sensors (the simulator) nothing moves.
@@ -47,6 +67,7 @@ final class Parallax {
         let moved = value > 0 ? value - dead : value + dead
         return max(-1, min(1, moved))
     }
+    #endif
 }
 
 private struct ParallaxKey: EnvironmentKey {

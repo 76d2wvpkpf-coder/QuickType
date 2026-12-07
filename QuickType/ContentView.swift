@@ -69,6 +69,8 @@ struct ContentView: View {
             }
         }
         .padding(32)
+        // On wide screens the game stays a comfortable column.
+        .frame(maxWidth: 560)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .overlay(alignment: .topTrailing) { controls }
         .background { LivingBackground().ignoresSafeArea() }
@@ -83,9 +85,21 @@ struct ContentView: View {
         .onChange(of: scenePhase) { updateMusic() }
         .onChange(of: scenePhase, initial: true) { updateParallax() }
         .onChange(of: reduceMotion) { updateParallax() }
+        #if os(iOS)
         // Resumes after a phone call, an alarm or another interruption.
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)
             .receive(on: DispatchQueue.main)) { _ in updateMusic() }
+        #endif
+        #if os(macOS)
+        // On a Mac the layers follow the pointer.
+        .onContinuousHover { phase in
+            switch phase {
+            case .active(let point): parallax.pointer = point
+            case .ended: parallax.pointer = nil
+            }
+        }
+        .background { GeometryReader { proxy in Color.clear.onChange(of: proxy.size, initial: true) { parallax.areaSize = proxy.size } } }
+        #endif
     }
 
     /// Two switches, always in the corner: the music and the voice that says each letter.

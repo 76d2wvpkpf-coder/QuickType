@@ -6,8 +6,10 @@ final class BackgroundMusic {
     private let player: AVAudioPlayer?
 
     init() {
+        #if os(iOS)
         // Respects the silent switch and doesn't interrupt audio from other apps.
         try? AVAudioSession.sharedInstance().setCategory(.ambient)
+        #endif
 
         let url = Bundle.main.url(forResource: "BackgroundMusic", withExtension: "wav")
         player = url.flatMap { try? AVAudioPlayer(contentsOf: $0) }

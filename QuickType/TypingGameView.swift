@@ -163,8 +163,10 @@ struct TypingGameView: View {
     /// Invisible field whose only job is to bring up the keyboard and receive what is typed.
     private var hiddenTextField: some View {
         TextField("", text: $input)
+            #if os(iOS)
             .keyboardType(.asciiCapable)
             .textInputAutocapitalization(.never)
+            #endif
             .autocorrectionDisabled()
             .focused($isKeyboardFocused)
             // Return would otherwise dismiss the keyboard.
