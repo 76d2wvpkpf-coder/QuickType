@@ -13,6 +13,7 @@ struct LeaderboardView: View {
         VStack(spacing: 16) {
             Text("Scores")
                 .font(.system(size: 32, weight: .bold))
+                .titleStyle(Theme.candy)
                 .padding(.top, 28)
 
             if store.entries.isEmpty {
@@ -27,14 +28,6 @@ struct LeaderboardView: View {
 
             Button("Play", action: play)
                 .buttonStyle(.keycap)
-
-            if let entry = sharedEntry {
-                ShareLink(item: entry.shareMessage) {
-                    Label("Share score", systemImage: "square.and.arrow.up")
-                }
-                .buttonStyle(.glass)
-                .transition(.opacity)
-            }
 
             Button("Home", action: goHome)
                 .buttonStyle(.glass)
@@ -58,11 +51,6 @@ struct LeaderboardView: View {
         }
     }
 
-    /// The score just saved, or the best one.
-    private var sharedEntry: ScoreEntry? {
-        store.entries.first { $0.id == highlightedID } ?? store.entries.first
-    }
-
     private var list: some View {
         ScrollViewReader { proxy in
             ScrollView {
@@ -72,9 +60,10 @@ struct LeaderboardView: View {
                             .id(entry.id)
                     }
                 }
-                .padding(.vertical, 4)
+                .padding(.vertical, 10)
             }
             .scrollIndicators(.hidden)
+            .scrollClipDisabled()
             .task {
                 guard let highlightedID else { return }
                 try? await Task.sleep(for: .milliseconds(500))
@@ -90,32 +79,45 @@ struct ScoreRow: View {
     let isHighlighted: Bool
 
     var body: some View {
-        HStack(spacing: 12) {
-            Text("\(position).")
-                .frame(minWidth: 32, alignment: .leading)
-            Image(systemName: (entry.topic ?? .technology).symbol)
-                .font(.subheadline)
-                .frame(width: 24)
-                .accessibilityHidden(true)
-            // No shrinking: the name is cut short instead, so every row looks the same.
-            Text(entry.name)
-                .lineLimit(1)
-                .truncationMode(.tail)
-                .layoutPriority(1)
-            Spacer(minLength: 8)
-            Text("\(entry.score) points")
-                .monospacedDigit()
-                .fixedSize()
+        HStack(spacing: 10) {
+            HStack(spacing: 10) {
+                Text("\(position).")
+                    .foregroundStyle(Theme.rankColor(position))
+                    .frame(minWidth: 28, alignment: .leading)
+                TopicChip(topic: entry.topic ?? .technology, size: 30)
+                // No shrinking: the name is cut short instead, so every row looks the same.
+                Text(entry.name)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    .layoutPriority(1)
+                Spacer(minLength: 6)
+                Text("\(entry.score) points")
+                    .monospacedDigit()
+                    .fixedSize()
+                    .foregroundStyle((entry.topic ?? .technology).color)
+            }
+            .accessibilityElement(children: .combine)
+            .parallax(2)
+
+            ShareLink(item: entry.shareMessage) {
+                Image(systemName: "square.and.arrow.up")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.blue)
+                    .frame(width: 34, height: 34)
+                    .background(Theme.blue.opacity(0.12), in: Circle())
+            }
+            .accessibilityLabel("Share score")
         }
         .font(.headline)
         .foregroundStyle(Theme.ink)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 14)
+        .padding(.leading, 16)
+        .padding(.trailing, 10)
+        .padding(.vertical, 10)
         .background(.white, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .strokeBorder(Theme.orange, lineWidth: isHighlighted ? 4 : 0)
         }
-        .accessibilityElement(children: .combine)
+        .parallax(3)
     }
 }

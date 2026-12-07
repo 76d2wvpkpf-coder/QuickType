@@ -18,6 +18,22 @@ enum Theme {
         colors: [blue, purple], startPoint: .topLeading, endPoint: .bottomTrailing
     )
 
+    /// Light gradients for titles. Soft enough to sit on the blue and purple background.
+    static let sunrise = LinearGradient(colors: [Color(hex: 0xFFE17A), Color(hex: 0xFF9AD5)], startPoint: .leading, endPoint: .trailing)
+    static let lagoon = LinearGradient(colors: [Color(hex: 0x9BFFE0), Color(hex: 0x8FD3FF)], startPoint: .leading, endPoint: .trailing)
+    static let candy = LinearGradient(colors: [Color(hex: 0xFFB3E6), Color(hex: 0xC7B8FF)], startPoint: .leading, endPoint: .trailing)
+    static let gold = LinearGradient(colors: [Color(hex: 0xFFF0A0), Color(hex: 0xFFB340)], startPoint: .leading, endPoint: .trailing)
+
+    /// Gold, silver and bronze for the top three; the icon blue for the rest.
+    static func rankColor(_ position: Int) -> Color {
+        switch position {
+        case 1: Color(hex: 0xE0A100)
+        case 2: Color(hex: 0x8A93A8)
+        case 3: Color(hex: 0xC27A3A)
+        default: blue
+        }
+    }
+
     /// Used for every change of screen.
     static let screenAnimation = Animation.smooth(duration: 0.55)
 
@@ -41,6 +57,62 @@ struct LivingBackground: View {
 
             Theme.background
                 .hueRotation(.degrees(reduceMotion ? 0 : sin(angle) * Self.hueRange))
+                // Larger than the screen, so moving it never shows an edge.
+                .scaleEffect(1.1)
+                .parallax(-8)
+        }
+    }
+}
+
+// MARK: - Topics
+
+extension Topic {
+    /// Each topic has its own color.
+    var color: Color {
+        switch self {
+        case .technology: Color(hex: 0x2F7BFF)
+        case .games: Color(hex: 0x7A2FE0)
+        case .health: Color(hex: 0xF0335A)
+        case .food: Color(hex: 0xFF8A00)
+        case .beauty: Color(hex: 0xFF5CA8)
+        case .education: Color(hex: 0x14B8A6)
+        case .sports: Color(hex: 0x22C55E)
+        }
+    }
+}
+
+/// The topic symbol on a colored tile.
+struct TopicChip: View {
+    let topic: Topic
+    var size: CGFloat = 36
+
+    var body: some View {
+        Image(systemName: topic.symbol)
+            .font(.system(size: size * 0.5, weight: .semibold))
+            .foregroundStyle(.white)
+            .frame(width: size, height: size)
+            .background(topic.color.gradient, in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
+            .accessibilityHidden(true)
+    }
+}
+
+// MARK: - Titles
+
+extension View {
+    /// A title filled with a light gradient, floating a little above the rest.
+    func titleStyle(_ gradient: LinearGradient) -> some View {
+        foregroundStyle(gradient)
+            .shadow(color: .black.opacity(0.2), radius: 6, y: 3)
+            .parallax(5)
+    }
+
+    /// Liquid Glass where the system has it, a plain translucent shape before.
+    @ViewBuilder
+    func glassBackground(in shape: some Shape) -> some View {
+        if #available(iOS 26, *) {
+            glassEffect(.regular, in: shape)
+        } else {
+            background(.white.opacity(0.18), in: shape)
         }
     }
 }
@@ -81,6 +153,7 @@ struct KeycapButtonStyle: ButtonStyle {
                 }
             }
             .offset(y: isPressed ? 5 : 0)
+            .parallax(3)
             .opacity(isEnabled ? 1 : 0.5)
             .animation(.snappy(duration: 0.15), value: isPressed)
             .animation(.smooth, value: isEnabled)
@@ -95,7 +168,8 @@ struct GlassButtonStyle: ButtonStyle {
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 14)
-            .background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .glassBackground(in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .parallax(3)
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .opacity(configuration.isPressed ? 0.75 : 1)
             .animation(.snappy(duration: 0.15), value: configuration.isPressed)
@@ -133,5 +207,6 @@ extension View {
                     .fill(.white)
             }
         }
+        .parallax(3)
     }
 }

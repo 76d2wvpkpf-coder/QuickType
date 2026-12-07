@@ -19,6 +19,8 @@ struct ContentView: View {
     @AppStorage("isMusicEnabled") private var isMusicEnabled = true
     @AppStorage(TypingSounds.isVoiceEnabledKey) private var isVoiceEnabled = true
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var parallax = Parallax()
 
     var body: some View {
         ZStack {
@@ -26,6 +28,7 @@ struct ContentView: View {
             case .intro:
                 Text("QuickType")
                     .font(.system(size: 48, weight: .bold))
+                    .titleStyle(Theme.sunrise)
                     .scaleEffect(showTitle ? 1 : 0.3)
                     .opacity(showTitle ? 1 : 0)
                     .blur(radius: showTitle ? 0 : 12)
@@ -69,6 +72,7 @@ struct ContentView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .overlay(alignment: .topTrailing) { controls }
         .background { LivingBackground().ignoresSafeArea() }
+        .environment(\.parallax, parallax)
         // One typeface for every screen.
         .fontDesign(.rounded)
         .tint(Theme.orange)
@@ -77,6 +81,8 @@ struct ContentView: View {
         .task { try? await intro() }
         .onChange(of: isMusicEnabled, initial: true) { updateMusic() }
         .onChange(of: scenePhase) { updateMusic() }
+        .onChange(of: scenePhase, initial: true) { updateParallax() }
+        .onChange(of: reduceMotion) { updateParallax() }
         // Resumes after a phone call, an alarm or another interruption.
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)
             .receive(on: DispatchQueue.main)) { _ in updateMusic() }
@@ -107,9 +113,14 @@ struct ContentView: View {
                 .foregroundStyle(.white)
                 .opacity(isOn.wrappedValue ? 1 : 0.6)
                 .frame(width: 44, height: 44)
-                .background(.white.opacity(0.18), in: Circle())
+                .glassBackground(in: Circle())
         }
         .accessibilityLabel(isOn.wrappedValue ? onLabel : offLabel)
+    }
+
+    /// The layers only move while the app is open, and never with Reduce Motion.
+    private func updateParallax() {
+        if scenePhase == .active && !reduceMotion { parallax.start() } else { parallax.stop() }
     }
 
     private func updateMusic() {

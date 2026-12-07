@@ -11,6 +11,7 @@ final class TypingSounds {
     private let notes: [AVAudioPlayer]
     private let error: AVAudioPlayer?
     private let synthesizer = AVSpeechSynthesizer()
+    private var isReadingWord = false
 
     init() {
         notes = (0..<Self.noteCount).compactMap { Self.load("Key\($0)") }
@@ -29,11 +30,28 @@ final class TypingSounds {
     /// Says the typed letter. A new letter cuts the previous one short, so fast typing isn't left behind.
     func speak(_ character: Character) {
         let language = AppLanguage.current
-        guard UserDefaults.standard.object(forKey: Self.isVoiceEnabledKey) as? Bool ?? true,
-              let name = LetterNames.name(of: character, in: language) else { return }
+        guard isVoiceEnabled, let name = LetterNames.name(of: character, in: language) else { return }
+        // A word being read is not cut short by the next letter.
+        if isReadingWord && synthesizer.isSpeaking { return }
 
+        isReadingWord = false
+        say(name, in: language)
+    }
+
+    /// Reads a whole word that was just typed.
+    func speakWord(_ word: String) {
+        guard isVoiceEnabled else { return }
+        isReadingWord = true
+        say(word, in: AppLanguage.current)
+    }
+
+    private var isVoiceEnabled: Bool {
+        UserDefaults.standard.object(forKey: Self.isVoiceEnabledKey) as? Bool ?? true
+    }
+
+    private func say(_ text: String, in language: AppLanguage) {
         synthesizer.stopSpeaking(at: .immediate)
-        let utterance = AVSpeechUtterance(string: name)
+        let utterance = AVSpeechUtterance(string: text)
         utterance.voice = language.speechLanguages.lazy.compactMap { AVSpeechSynthesisVoice(language: $0) }.first
         utterance.rate = min(AVSpeechUtteranceMaximumSpeechRate, AVSpeechUtteranceDefaultSpeechRate * 1.15)
         utterance.volume = 0.9

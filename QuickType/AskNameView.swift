@@ -18,6 +18,7 @@ struct AskNameView: View {
         VStack(spacing: 20) {
             Text("You scored \(result.score) points!")
                 .font(.system(size: 30, weight: .bold))
+                .titleStyle(Theme.sunrise)
 
             Text("What is your name?")
                 .font(.title3)

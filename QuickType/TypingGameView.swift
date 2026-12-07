@@ -92,6 +92,7 @@ struct TypingGameView: View {
             }
             .font(.headline)
             .monospacedDigit()
+            .parallax(2)
 
             HeartsView(lives: game.lives)
 
@@ -155,6 +156,7 @@ struct TypingGameView: View {
                     .tint(isRunningOut ? Theme.warning : .white)
             }
             .foregroundStyle(isRunningOut ? Theme.warning : .white)
+            .parallax(4)
         }
     }
 
@@ -185,7 +187,11 @@ struct TypingGameView: View {
             // Animated so that finishing a level changes screen smoothly.
             withAnimation(Theme.screenAnimation) { keystroke = game.type(character) }
 
-            if character.isLetter { sounds.speak(character) }
+            if let word = game.lastCompletedWord {
+                sounds.speakWord(word)
+            } else if character.isLetter {
+                sounds.speak(character)
+            }
 
             switch keystroke {
             case .correct:
@@ -265,6 +271,7 @@ struct HeartsView: View {
         .padding(.vertical, 8)
         // A white background keeps the red readable.
         .background(.white, in: Capsule())
+        .parallax(3)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Lives: \(lives) of \(TypingGame.maxLives)")
     }
@@ -291,6 +298,8 @@ struct WordView: View {
                 Text(String(characters[index]))
                     .font(.system(size: 48, weight: .heavy, design: .rounded))
                     .foregroundStyle(color(at: index, isTyped: isTyped))
+                    // Each letter floats above the card, a little further than the card itself.
+                    .parallax(5)
                     .scaleEffect(isTyped ? 1.15 : 1)
                     // Underlines the next letter to type.
                     .overlay(alignment: .bottom) {
@@ -326,6 +335,7 @@ struct LevelCompletedView: View {
         VStack(spacing: 20) {
             Text("Level \(game.level) cleared!")
                 .font(.system(size: 30, weight: .bold))
+                .titleStyle(Theme.gold)
 
             VStack(spacing: 8) {
                 Text("Time left: \(summary.secondsLeft) s")
@@ -340,6 +350,7 @@ struct LevelCompletedView: View {
 
             Text("Points: \(game.score)")
                 .font(.system(size: 36, weight: .heavy))
+                .titleStyle(Theme.gold)
 
             Button("Next level", action: nextLevel)
                 .buttonStyle(.keycap)
@@ -359,6 +370,7 @@ struct GameOverView: View {
         VStack(spacing: 20) {
             Text(title)
                 .font(.system(size: 32, weight: .bold))
+                .titleStyle(Theme.candy)
 
             Text("Levels cleared: \(game.levelsCompleted) of \(TypingGame.wordCounts.count)")
 
@@ -367,6 +379,7 @@ struct GameOverView: View {
                     .font(.headline)
                 Text("\(game.score)")
                     .font(.system(size: 72, weight: .heavy))
+                    .titleStyle(Theme.gold)
                     .monospacedDigit()
             }
 

@@ -44,6 +44,8 @@ struct TypingGame {
     private(set) var words: [String] = []
     private(set) var wordIndex = 0
     private(set) var letterIndex = 0
+    /// The word finished by the latest keystroke, if any.
+    private(set) var lastCompletedWord: String?
 
     private let wordPool: [String]
 
@@ -95,6 +97,7 @@ struct TypingGame {
 
     /// Handles one typed letter, ignoring case. The player only advances with the right one.
     mutating func type(_ character: Character, at date: Date = .now) -> Keystroke {
+        lastCompletedWord = nil
         expireIfNeeded(at: date)
         guard isAcceptingInput, character.isLetter else { return .ignored }
 
@@ -143,6 +146,7 @@ struct TypingGame {
     private mutating func advance(at date: Date) {
         letterIndex += 1
         guard letterIndex == currentWord.count else { return }
+        lastCompletedWord = currentWord
 
         if wordIndex + 1 < words.count {
             wordIndex += 1

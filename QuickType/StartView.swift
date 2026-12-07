@@ -11,6 +11,7 @@ struct StartView: View {
 
             Text("QuickType")
                 .font(.system(size: 48, weight: .bold))
+                .titleStyle(Theme.sunrise)
 
             Text("Type words on a topic you like before the time runs out. You have \(TypingGame.maxLives) lives.")
                 .font(.title3)
@@ -31,23 +32,19 @@ struct StartView: View {
 }
 
 private extension StartView {
-    /// The three best scores, and a way to share the best one.
+    /// The three best scores, each with its own share button.
     var topScores: some View {
         let best = Array(store.entries.prefix(3))
 
         return VStack(spacing: 10) {
-            if let first = best.first {
+            if !best.isEmpty {
                 Text("Top scores")
-                    .font(.headline)
+                    .font(.title3.bold())
+                    .titleStyle(Theme.gold)
 
                 ForEach(Array(best.enumerated()), id: \.element.id) { index, entry in
                     ScoreRow(position: index + 1, entry: entry, isHighlighted: false)
                 }
-
-                ShareLink(item: first.shareMessage) {
-                    Label("Share score", systemImage: "square.and.arrow.up")
-                }
-                .buttonStyle(.glass)
             } else {
                 Text("Play to set your first score.")
                     .font(.subheadline)

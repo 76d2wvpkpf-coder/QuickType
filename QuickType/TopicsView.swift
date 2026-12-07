@@ -38,6 +38,7 @@ struct TopicsView: View {
         VStack(spacing: 16) {
             Text("Choose a topic")
                 .font(.system(size: 32, weight: .bold))
+                .titleStyle(Theme.lagoon)
                 .padding(.top, 28)
 
             ScrollView {
@@ -45,19 +46,20 @@ struct TopicsView: View {
                     ForEach(Topic.allCases) { topic in
                         Button { choose(topic) } label: {
                             HStack(spacing: 14) {
-                                Image(systemName: topic.symbol)
-                                    .font(.title3)
-                                    .frame(width: 32)
+                                TopicChip(topic: topic, size: 38)
                                 Text(topic.title)
                                 Spacer()
                             }
+                            .padding(.horizontal, 16)
                         }
                         .buttonStyle(.keycap)
                     }
                 }
-                .padding(.vertical, 4)
+                .padding(.vertical, 10)
             }
             .scrollIndicators(.hidden)
+            // The moving layers and shadows are never cut at the edge of the list.
+            .scrollClipDisabled()
 
             Button("Back", action: goBack)
                 .buttonStyle(.glass)
