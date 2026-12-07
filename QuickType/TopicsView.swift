@@ -14,6 +14,21 @@ extension Topic {
     }
 }
 
+extension Topic {
+    /// The same names as `title`, as plain text, for places where a view can't be used.
+    var localizedName: String {
+        switch self {
+        case .technology: String(localized: "Technology")
+        case .games: String(localized: "Games")
+        case .health: String(localized: "Health")
+        case .food: String(localized: "Food")
+        case .beauty: String(localized: "Beauty")
+        case .education: String(localized: "Education")
+        case .sports: String(localized: "Sports")
+        }
+    }
+}
+
 /// Where the player chooses the subject of the words.
 struct TopicsView: View {
     let choose: (Topic) -> Void

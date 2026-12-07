@@ -32,7 +32,7 @@ struct ContentView: View {
                     .transition(.screen)
 
             case .start:
-                StartView(start: { show(.topics) }, showScores: { show(.leaderboard(highlighted: nil)) })
+                StartView(store: scores, start: { show(.topics) }, showScores: { show(.leaderboard(highlighted: nil)) })
                     .transition(.screen)
 
             case .topics:

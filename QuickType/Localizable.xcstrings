@@ -271,6 +271,16 @@
         }
       }
     },
+    "My QuickType score: %lld (%@). Can you beat me?": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A minha pontuação no QuickType: %lld (%@). Consegues superar-me?"
+          }
+        }
+      }
+    },
     "Next level": {
       "localizations": {
         "pt": {
@@ -297,6 +307,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jogar"
+          }
+        }
+      }
+    },
+    "Play to set your first score.": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joga para fazeres a tua primeira pontuação."
           }
         }
       }
@@ -337,6 +357,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pontuações"
+          }
+        }
+      }
+    },
+    "Share score": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partilhar pontuação"
           }
         }
       }
@@ -437,6 +467,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tempo esgotado!"
+          }
+        }
+      }
+    },
+    "Top scores": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melhores pontuações"
           }
         }
       }

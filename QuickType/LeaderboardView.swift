@@ -28,6 +28,14 @@ struct LeaderboardView: View {
             Button("Play", action: play)
                 .buttonStyle(.keycap)
 
+            if let entry = sharedEntry {
+                ShareLink(item: entry.shareMessage) {
+                    Label("Share score", systemImage: "square.and.arrow.up")
+                }
+                .buttonStyle(.glass)
+                .transition(.opacity)
+            }
+
             Button("Home", action: goHome)
                 .buttonStyle(.glass)
 
@@ -48,6 +56,11 @@ struct LeaderboardView: View {
         } message: {
             Text("They can't be recovered.")
         }
+    }
+
+    /// The score just saved, or the best one.
+    private var sharedEntry: ScoreEntry? {
+        store.entries.first { $0.id == highlightedID } ?? store.entries.first
     }
 
     private var list: some View {
@@ -71,7 +84,7 @@ struct LeaderboardView: View {
     }
 }
 
-private struct ScoreRow: View {
+struct ScoreRow: View {
     let position: Int
     let entry: ScoreEntry
     let isHighlighted: Bool
@@ -84,12 +97,15 @@ private struct ScoreRow: View {
                 .font(.subheadline)
                 .frame(width: 24)
                 .accessibilityHidden(true)
+            // No shrinking: the name is cut short instead, so every row looks the same.
             Text(entry.name)
                 .lineLimit(1)
-                .minimumScaleFactor(0.7)
-            Spacer()
+                .truncationMode(.tail)
+                .layoutPriority(1)
+            Spacer(minLength: 8)
             Text("\(entry.score) points")
                 .monospacedDigit()
+                .fixedSize()
         }
         .font(.headline)
         .foregroundStyle(Theme.ink)

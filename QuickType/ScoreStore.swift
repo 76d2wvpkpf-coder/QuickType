@@ -18,6 +18,14 @@ struct ScoreEntry: Codable, Identifiable, Equatable {
     var topic: Topic?
 }
 
+extension ScoreEntry {
+    /// What gets posted when the player shares this score. The player's name stays out of it.
+    var shareMessage: String {
+        let topicName = (topic ?? .technology).localizedName
+        return String(localized: "My QuickType score: \(score) (\(topicName)). Can you beat me?")
+    }
+}
+
 /// The saved scores, best first. They stay on the device between launches.
 @Observable
 final class ScoreStore {
