@@ -1,0 +1,58 @@
+import SwiftUI
+
+extension Topic {
+    var title: LocalizedStringKey {
+        switch self {
+        case .technology: "Technology"
+        case .games: "Games"
+        case .health: "Health"
+        case .food: "Food"
+        case .beauty: "Beauty"
+        case .education: "Education"
+        case .sports: "Sports"
+        }
+    }
+}
+
+/// Where the player chooses the subject of the words.
+struct TopicsView: View {
+    let choose: (Topic) -> Void
+    let goBack: () -> Void
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Text("Choose a topic")
+                .font(.system(size: 32, weight: .bold))
+                .padding(.top, 28)
+
+            ScrollView {
+                VStack(spacing: 10) {
+                    ForEach(Topic.allCases) { topic in
+                        Button { choose(topic) } label: {
+                            HStack(spacing: 14) {
+                                Image(systemName: topic.symbol)
+                                    .font(.title3)
+                                    .frame(width: 32)
+                                Text(topic.title)
+                                Spacer()
+                            }
+                        }
+                        .buttonStyle(.keycap)
+                    }
+                }
+                .padding(.vertical, 4)
+            }
+            .scrollIndicators(.hidden)
+
+            Button("Back", action: goBack)
+                .buttonStyle(.glass)
+        }
+        .multilineTextAlignment(.center)
+    }
+}
+
+#Preview {
+    TopicsView(choose: { _ in }, goBack: {})
+        .padding(32)
+        .background(Theme.background)
+}

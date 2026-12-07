@@ -11,16 +11,16 @@ struct StartView: View {
             Text("QuickType")
                 .font(.system(size: 48, weight: .bold))
 
-            Text("Escreve palavras de informática antes que o tempo acabe. Tens \(TypingGame.maxLives) vidas.")
+            Text("Type words on a topic you like before the time runs out. You have \(TypingGame.maxLives) lives.")
                 .font(.title3)
                 .foregroundStyle(.white.opacity(0.85))
 
             Spacer()
 
-            Button("Começar", action: start)
+            Button("Start", action: start)
                 .buttonStyle(.keycap)
 
-            Button("Pontuações", action: showScores)
+            Button("Scores", action: showScores)
                 .buttonStyle(.glass)
         }
         .multilineTextAlignment(.center)

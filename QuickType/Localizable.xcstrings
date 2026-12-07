@@ -1,0 +1,606 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%lld points": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld point"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld points"
+                }
+              }
+            }
+          }
+        },
+        "pt": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ponto"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pontos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voltar"
+          }
+        }
+      }
+    },
+    "Beauty": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estética"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Choose a topic": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolhe o assunto"
+          }
+        }
+      }
+    },
+    "Clear": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar"
+          }
+        }
+      }
+    },
+    "Clear all scores?": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar todas as pontuações?"
+          }
+        }
+      }
+    },
+    "Clear scores": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar pontuações"
+          }
+        }
+      }
+    },
+    "Do you want to give up?": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queres desistir?"
+          }
+        }
+      }
+    },
+    "Don't save": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não guardar"
+          }
+        }
+      }
+    },
+    "Education": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Educação"
+          }
+        }
+      }
+    },
+    "Final score": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pontuação final"
+          }
+        }
+      }
+    },
+    "Food": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alimentos"
+          }
+        }
+      }
+    },
+    "Games": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jogos"
+          }
+        }
+      }
+    },
+    "Give up": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desistir"
+          }
+        }
+      }
+    },
+    "Health": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saúde"
+          }
+        }
+      }
+    },
+    "Home": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Início"
+          }
+        }
+      }
+    },
+    "Keep playing": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar a jogar"
+          }
+        }
+      }
+    },
+    "Letter": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letra"
+          }
+        }
+      }
+    },
+    "Level %lld cleared!": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nível %lld concluído!"
+          }
+        }
+      }
+    },
+    "Level %lld/%lld": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nível %lld/%lld"
+          }
+        }
+      }
+    },
+    "Level bonus: +%lld": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bónus do nível: +%lld"
+          }
+        }
+      }
+    },
+    "Levels cleared: %lld of %lld": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Níveis concluídos: %lld de %lld"
+          }
+        }
+      }
+    },
+    "Lives: %lld of %lld": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vidas: %lld de %lld"
+          }
+        }
+      }
+    },
+    "Next level": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próximo nível"
+          }
+        }
+      }
+    },
+    "No scores saved yet.": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda não há pontuações guardadas."
+          }
+        }
+      }
+    },
+    "Play": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jogar"
+          }
+        }
+      }
+    },
+    "Points: %lld": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pontos: %lld"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar"
+          }
+        }
+      }
+    },
+    "Save score": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar pontuação"
+          }
+        }
+      }
+    },
+    "Scores": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pontuações"
+          }
+        }
+      }
+    },
+    "Show keyboard": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar teclado"
+          }
+        }
+      }
+    },
+    "Sports": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desporto"
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Começar"
+          }
+        }
+      }
+    },
+    "Technology": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tecnologia"
+          }
+        }
+      }
+    },
+    "The clock starts on the first letter": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O relógio começa na primeira letra"
+          }
+        }
+      }
+    },
+    "The game ends and you keep the points you already have.": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O jogo termina e ficas com os pontos que já tens."
+          }
+        }
+      }
+    },
+    "They can't be recovered.": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não é possível recuperá-las."
+          }
+        }
+      }
+    },
+    "Time bonus: +%lld": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bónus de tempo: +%lld"
+          }
+        }
+      }
+    },
+    "Time left: %lld s": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo restante: %lld s"
+          }
+        }
+      }
+    },
+    "Time's up!": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo esgotado!"
+          }
+        }
+      }
+    },
+    "Turn off letter voice": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desligar a voz das letras"
+          }
+        }
+      }
+    },
+    "Turn off music": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desligar a música"
+          }
+        }
+      }
+    },
+    "Turn on letter voice": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligar a voz das letras"
+          }
+        }
+      }
+    },
+    "Turn on music": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligar a música"
+          }
+        }
+      }
+    },
+    "Type words on a topic you like before the time runs out. You have %lld lives.": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escreve palavras de um assunto de que gostes antes que o tempo acabe. Tens %lld vidas."
+          }
+        }
+      }
+    },
+    "Type your name": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escreve o teu nome"
+          }
+        }
+      }
+    },
+    "What is your name?": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como te chamas?"
+          }
+        }
+      }
+    },
+    "Word %lld of %lld": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Palavra %lld de %lld"
+          }
+        }
+      }
+    },
+    "You gave up": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desististe do jogo"
+          }
+        }
+      }
+    },
+    "You got a heart back!": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperaste um coração!"
+          }
+        }
+      }
+    },
+    "You ran out of lives!": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ficaste sem vidas!"
+          }
+        }
+      }
+    },
+    "You scored %lld points!": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "You scored %lld point!"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "You scored %lld points!"
+                }
+              }
+            }
+          }
+        },
+        "pt": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Fizeste %lld ponto!"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Fizeste %lld pontos!"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "You won the game!": {
+      "localizations": {
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganhaste o jogo!"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

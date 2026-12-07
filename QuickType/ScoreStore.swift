@@ -5,6 +5,7 @@ import Observation
 struct GameResult: Equatable {
     let score: Int
     let levelsCompleted: Int
+    let topic: Topic
 }
 
 struct ScoreEntry: Codable, Identifiable, Equatable {
@@ -13,6 +14,8 @@ struct ScoreEntry: Codable, Identifiable, Equatable {
     let score: Int
     let levelsCompleted: Int
     let date: Date
+    /// Scores saved before there were topics don't have one.
+    var topic: Topic?
 }
 
 /// The saved scores, best first. They stay on the device between launches.
@@ -41,7 +44,8 @@ final class ScoreStore {
             name: String(trimmed.prefix(Self.maxNameLength)),
             score: result.score,
             levelsCompleted: result.levelsCompleted,
-            date: date
+            date: date,
+            topic: result.topic
         )
         // On a tie, the score that got there first stays ahead.
         let position = entries.firstIndex { $0.score < entry.score } ?? entries.endIndex

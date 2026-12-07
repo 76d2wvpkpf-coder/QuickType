@@ -21,9 +21,6 @@ enum Theme {
     /// Used for every change of screen.
     static let screenAnimation = Animation.smooth(duration: 0.55)
 
-    static func pointsText(_ points: Int) -> String {
-        points == 1 ? "1 ponto" : "\(points) pontos"
-    }
 }
 
 // MARK: - Background

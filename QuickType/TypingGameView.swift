@@ -3,10 +3,11 @@ import SwiftUI
 // MARK: - Game screen
 
 struct TypingGameView: View {
+    let topic: Topic
     let sounds: TypingSounds
     let finish: (GameResult) -> Void
 
-    @State private var game = TypingGame()
+    @State private var game: TypingGame
     @State private var input = ""
     @State private var missCount = 0
     @State private var isShowingMiss = false
@@ -14,6 +15,13 @@ struct TypingGameView: View {
     @State private var isConfirmingGiveUp = false
 
     @FocusState private var isKeyboardFocused: Bool
+
+    init(topic: Topic, sounds: TypingSounds, finish: @escaping (GameResult) -> Void) {
+        self.topic = topic
+        self.sounds = sounds
+        self.finish = finish
+        _game = State(initialValue: TypingGame(wordPool: topic.words))
+    }
 
     private var deadline: Date? {
         if case .playing(let deadline) = game.state { deadline } else { nil }
@@ -31,19 +39,19 @@ struct TypingGameView: View {
                     .transition(.screen)
 
             case .timeUp:
-                GameOverView(game: game, title: "Tempo esgotado!", finish: endGame)
+                GameOverView(game: game, title: "Time's up!", finish: endGame)
                     .transition(.screen)
 
             case .outOfLives:
-                GameOverView(game: game, title: "Ficaste sem vidas!", finish: endGame)
+                GameOverView(game: game, title: "You ran out of lives!", finish: endGame)
                     .transition(.screen)
 
             case .gaveUp:
-                GameOverView(game: game, title: "Desististe do jogo", finish: endGame)
+                GameOverView(game: game, title: "You gave up", finish: endGame)
                     .transition(.screen)
 
             case .won:
-                GameOverView(game: game, title: "Ganhaste o jogo!", finish: endGame)
+                GameOverView(game: game, title: "You won the game!", finish: endGame)
                     .transition(.screen)
             }
         }
@@ -52,11 +60,11 @@ struct TypingGameView: View {
         .background { hiddenTextField }
         .sensoryFeedback(.error, trigger: missCount)
         // The clock keeps running, so the question can't be used as a pause.
-        .alert("Queres desistir?", isPresented: $isConfirmingGiveUp) {
-            Button("Desistir", role: .destructive, action: giveUp)
-            Button("Continuar a jogar", role: .cancel) { isKeyboardFocused = true }
+        .alert("Do you want to give up?", isPresented: $isConfirmingGiveUp) {
+            Button("Give up", role: .destructive, action: giveUp)
+            Button("Keep playing", role: .cancel) { isKeyboardFocused = true }
         } message: {
-            Text("O jogo termina e ficas com os pontos que já tens.")
+            Text("The game ends and you keep the points you already have.")
         }
         .task {
             try? await Task.sleep(for: .milliseconds(600))
@@ -76,9 +84,9 @@ struct TypingGameView: View {
     private var playingView: some View {
         VStack(spacing: 14) {
             HStack {
-                Text("Nível \(game.level)/\(TypingGame.wordCounts.count)")
+                Text("Level \(game.level)/\(TypingGame.wordCounts.count)")
                 Spacer()
-                Text("Pontos: \(game.score)")
+                Text("Points: \(game.score)")
                     .contentTransition(.numericText(value: Double(game.score)))
                     .animation(.snappy, value: game.score)
             }
@@ -89,7 +97,7 @@ struct TypingGameView: View {
 
             countdown
 
-            Text("Palavra \(game.wordIndex + 1) de \(game.wordCount)")
+            Text("Word \(game.wordIndex + 1) of \(game.wordCount)")
                 .font(.subheadline)
                 .foregroundStyle(.white.opacity(0.85))
 
@@ -109,19 +117,19 @@ struct TypingGameView: View {
                 .modifier(ShakeEffect(shakes: CGFloat(missCount)))
 
             if game.state == .ready {
-                Text("O relógio começa na primeira letra")
+                Text("The clock starts on the first letter")
                     .font(.footnote)
                     .foregroundStyle(.white.opacity(0.85))
                     .transition(.opacity)
             }
 
             if !isKeyboardFocused {
-                Button("Mostrar teclado") { isKeyboardFocused = true }
+                Button("Show keyboard") { isKeyboardFocused = true }
                     .buttonStyle(.glass)
                     .transition(.opacity)
             }
 
-            Button("Desistir") { isConfirmingGiveUp = true }
+            Button("Give up") { isConfirmingGiveUp = true }
                 .buttonStyle(.glass)
                 .frame(width: 160)
         }
@@ -167,7 +175,7 @@ struct TypingGameView: View {
             }
             .frame(width: 1, height: 1)
             .opacity(0.01)
-            .accessibilityLabel("Letra")
+            .accessibilityLabel("Letter")
     }
 
     private func handle(_ text: Substring) {
@@ -176,6 +184,8 @@ struct TypingGameView: View {
             var keystroke = TypingGame.Keystroke.ignored
             // Animated so that finishing a level changes screen smoothly.
             withAnimation(Theme.screenAnimation) { keystroke = game.type(character) }
+
+            if character.isLetter { sounds.speak(character) }
 
             switch keystroke {
             case .correct:
@@ -224,7 +234,7 @@ struct TypingGameView: View {
     }
 
     private func endGame() {
-        finish(GameResult(score: game.score, levelsCompleted: game.levelsCompleted))
+        finish(GameResult(score: game.score, levelsCompleted: game.levelsCompleted, topic: topic))
     }
 
     private func resetInput() {
@@ -256,7 +266,7 @@ struct HeartsView: View {
         // A white background keeps the red readable.
         .background(.white, in: Capsule())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Vidas: \(lives) de \(TypingGame.maxLives)")
+        .accessibilityLabel("Lives: \(lives) of \(TypingGame.maxLives)")
     }
 }
 
@@ -314,23 +324,24 @@ struct LevelCompletedView: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            Text("Nível \(game.level) concluído!")
+            Text("Level \(game.level) cleared!")
                 .font(.system(size: 30, weight: .bold))
 
             VStack(spacing: 8) {
-                Text("Sobraram \(summary.secondsLeft) s: +\(Theme.pointsText(summary.timeBonus))")
-                Text("Bónus do nível: +\(Theme.pointsText(summary.levelBonus))")
+                Text("Time left: \(summary.secondsLeft) s")
+                Text("Time bonus: +\(summary.timeBonus)")
+                Text("Level bonus: +\(summary.levelBonus)")
                 if summary.recoveredLife {
-                    Text("Recuperaste um coração!")
+                    Text("You got a heart back!")
                 }
             }
 
             HeartsView(lives: game.lives)
 
-            Text("Pontos: \(game.score)")
+            Text("Points: \(game.score)")
                 .font(.system(size: 36, weight: .heavy))
 
-            Button("Próximo nível", action: nextLevel)
+            Button("Next level", action: nextLevel)
                 .buttonStyle(.keycap)
         }
         .multilineTextAlignment(.center)
@@ -341,7 +352,7 @@ struct LevelCompletedView: View {
 
 struct GameOverView: View {
     let game: TypingGame
-    let title: String
+    let title: LocalizedStringKey
     let finish: () -> Void
 
     var body: some View {
@@ -349,17 +360,17 @@ struct GameOverView: View {
             Text(title)
                 .font(.system(size: 32, weight: .bold))
 
-            Text("Níveis concluídos: \(game.levelsCompleted) de \(TypingGame.wordCounts.count)")
+            Text("Levels cleared: \(game.levelsCompleted) of \(TypingGame.wordCounts.count)")
 
             VStack(spacing: 4) {
-                Text("Pontuação final")
+                Text("Final score")
                     .font(.headline)
                 Text("\(game.score)")
                     .font(.system(size: 72, weight: .heavy))
                     .monospacedDigit()
             }
 
-            Button("Guardar pontuação", action: finish)
+            Button("Save score", action: finish)
                 .buttonStyle(.keycap)
         }
         .multilineTextAlignment(.center)
@@ -381,6 +392,6 @@ struct ShakeEffect: GeometryEffect {
 }
 
 #Preview {
-    TypingGameView(sounds: TypingSounds(), finish: { _ in })
+    TypingGameView(topic: .technology, sounds: TypingSounds(), finish: { _ in })
         .background(Theme.background)
 }

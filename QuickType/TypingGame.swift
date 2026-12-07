@@ -47,7 +47,7 @@ struct TypingGame {
 
     private let wordPool: [String]
 
-    init(wordPool: [String] = ITWords.all) {
+    init(wordPool: [String]) {
         self.wordPool = wordPool
         words = pickWords()
     }
@@ -103,7 +103,7 @@ struct TypingGame {
         }
 
         let expected = currentWord[currentWord.index(currentWord.startIndex, offsetBy: letterIndex)]
-        guard character.lowercased() == expected.lowercased() else {
+        guard Self.plainLetter(character) == Self.plainLetter(expected) else {
             score = max(0, score - 1)
             lives -= 1
             if lives == 0 { state = .outOfLives }
@@ -113,6 +113,11 @@ struct TypingGame {
         score += 1
         advance(at: date)
         return .correct
+    }
+
+    /// Lowercase and without accents, so that "a" types "ã" too.
+    static func plainLetter(_ character: Character) -> String {
+        String(character).folding(options: .diacriticInsensitive, locale: nil).lowercased()
     }
 
     mutating func expireIfNeeded(at date: Date = .now) {
@@ -163,9 +168,16 @@ struct TypingGame {
     }
 
     /// Random words of the level's lengths, without repeats within a level.
+    /// A short list may not have enough of them, so the nearest lengths fill in.
     private func pickWords() -> [String] {
         let lengths = Self.wordLengths(forLevel: level)
-        let suitable = wordPool.filter { lengths.contains($0.count) }
-        return Array(suitable.shuffled().prefix(wordCount))
+        func distance(_ word: String) -> Int {
+            max(lengths.lowerBound - word.count, word.count - lengths.upperBound, 0)
+        }
+        // Shuffled first, then sorted by distance, so words at the same distance stay in random order.
+        let ranked = wordPool.shuffled().enumerated().sorted {
+            (distance($0.element), $0.offset) < (distance($1.element), $1.offset)
+        }
+        return ranked.prefix(wordCount).map(\.element).shuffled()
     }
 }

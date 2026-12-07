@@ -16,14 +16,14 @@ struct AskNameView: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            Text("Fizeste \(Theme.pointsText(result.score))!")
+            Text("You scored \(result.score) points!")
                 .font(.system(size: 30, weight: .bold))
 
-            Text("Como te chamas?")
+            Text("What is your name?")
                 .font(.title3)
                 .foregroundStyle(.white.opacity(0.85))
 
-            TextField("Escreve o teu nome", text: $name)
+            TextField("Type your name", text: $name)
                 .font(.title3)
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
@@ -39,17 +39,18 @@ struct AskNameView: View {
                 .onChange(of: name) { oldValue, newValue in
                     if newValue.count > ScoreStore.maxNameLength {
                         name = String(newValue.prefix(ScoreStore.maxNameLength))
-                    } else if newValue != oldValue {
+                    } else if newValue.count > oldValue.count, let typed = newValue.last {
                         sounds.playKey(at: newValue.count)
+                        sounds.speak(typed)
                     }
                 }
 
-            Button("Guardar", action: submit)
+            Button("Save", action: submit)
                 .buttonStyle(.keycap)
                 .disabled(!canSave)
                 .padding(.top, 8)
 
-            Button("Não guardar", action: skip)
+            Button("Don't save", action: skip)
                 .buttonStyle(.glass)
         }
         .multilineTextAlignment(.center)
@@ -67,6 +68,6 @@ struct AskNameView: View {
 }
 
 #Preview {
-    AskNameView(result: GameResult(score: 120, levelsCompleted: 2), sounds: TypingSounds(), save: { _ in }, skip: {})
+    AskNameView(result: GameResult(score: 120, levelsCompleted: 2, topic: .technology), sounds: TypingSounds(), save: { _ in }, skip: {})
         .background(Theme.background)
 }

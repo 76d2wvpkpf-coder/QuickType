@@ -3,7 +3,8 @@ import SwiftUI
 
 struct ContentView: View {
     enum Phase: Equatable {
-        case intro, start, game
+        case intro, start, topics
+        case game(Topic)
         case askName(GameResult)
         case leaderboard(highlighted: ScoreEntry.ID?)
     }
@@ -16,6 +17,7 @@ struct ContentView: View {
     @State private var sounds = TypingSounds()
     /// Remembered between launches.
     @AppStorage("isMusicEnabled") private var isMusicEnabled = true
+    @AppStorage(TypingSounds.isVoiceEnabledKey) private var isVoiceEnabled = true
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -30,11 +32,15 @@ struct ContentView: View {
                     .transition(.screen)
 
             case .start:
-                StartView(start: startGame, showScores: { show(.leaderboard(highlighted: nil)) })
+                StartView(start: { show(.topics) }, showScores: { show(.leaderboard(highlighted: nil)) })
                     .transition(.screen)
 
-            case .game:
-                TypingGameView(sounds: sounds) { result in show(.askName(result)) }
+            case .topics:
+                TopicsView(choose: { topic in show(.game(topic)) }, goBack: { show(.start) })
+                    .transition(.screen)
+
+            case .game(let topic):
+                TypingGameView(topic: topic, sounds: sounds) { result in show(.askName(result)) }
                     .transition(.screen)
 
             case .askName(let result):
@@ -53,7 +59,7 @@ struct ContentView: View {
                 LeaderboardView(
                     store: scores,
                     highlightedID: highlighted,
-                    play: startGame,
+                    play: { show(.topics) },
                     goHome: { show(.start) }
                 )
                 .transition(.screen)
@@ -61,7 +67,7 @@ struct ContentView: View {
         }
         .padding(32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .overlay(alignment: .topTrailing) { musicButton }
+        .overlay(alignment: .topTrailing) { controls }
         .background { LivingBackground().ignoresSafeArea() }
         // One typeface for every screen.
         .fontDesign(.rounded)
@@ -76,20 +82,34 @@ struct ContentView: View {
             .receive(on: DispatchQueue.main)) { _ in updateMusic() }
     }
 
-    private var musicButton: some View {
-        Button {
-            isMusicEnabled.toggle()
-        } label: {
-            Image(systemName: isMusicEnabled ? "speaker.wave.2.fill" : "speaker.slash.fill")
-                .contentTransition(.symbolEffect(.replace))
-                .font(.title3)
-                .foregroundStyle(.white)
-                .frame(width: 44, height: 44)
-                .background(.white.opacity(0.18), in: Circle())
+    /// Two switches, always in the corner: the music and the voice that says each letter.
+    private var controls: some View {
+        HStack(spacing: 10) {
+            toggleButton(isOn: $isVoiceEnabled, onSymbol: "character.bubble.fill", offSymbol: "character.bubble",
+                         onLabel: "Turn off letter voice", offLabel: "Turn on letter voice")
+            toggleButton(isOn: $isMusicEnabled, onSymbol: "speaker.wave.2.fill", offSymbol: "speaker.slash.fill",
+                         onLabel: "Turn off music", offLabel: "Turn on music")
         }
         .padding(.horizontal, 16)
         .padding(.top, 8)
-        .accessibilityLabel(isMusicEnabled ? "Desligar música" : "Ligar música")
+    }
+
+    private func toggleButton(
+        isOn: Binding<Bool>, onSymbol: String, offSymbol: String,
+        onLabel: LocalizedStringKey, offLabel: LocalizedStringKey
+    ) -> some View {
+        Button {
+            isOn.wrappedValue.toggle()
+        } label: {
+            Image(systemName: isOn.wrappedValue ? onSymbol : offSymbol)
+                .contentTransition(.symbolEffect(.replace))
+                .font(.title3)
+                .foregroundStyle(.white)
+                .opacity(isOn.wrappedValue ? 1 : 0.6)
+                .frame(width: 44, height: 44)
+                .background(.white.opacity(0.18), in: Circle())
+        }
+        .accessibilityLabel(isOn.wrappedValue ? onLabel : offLabel)
     }
 
     private func updateMusic() {
@@ -105,10 +125,6 @@ struct ContentView: View {
         }
         try await Task.sleep(for: .seconds(2))
         show(.start)
-    }
-
-    private func startGame() {
-        show(.game)
     }
 
     private func show(_ newPhase: Phase) {

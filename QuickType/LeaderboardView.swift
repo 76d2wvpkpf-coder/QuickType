@@ -11,12 +11,12 @@ struct LeaderboardView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            Text("Pontuações")
+            Text("Scores")
                 .font(.system(size: 32, weight: .bold))
                 .padding(.top, 28)
 
             if store.entries.isEmpty {
-                Text("Ainda não há pontuações guardadas.")
+                Text("No scores saved yet.")
                     .foregroundStyle(.white.opacity(0.85))
                     .frame(maxHeight: .infinity)
                     .transition(.opacity)
@@ -25,14 +25,14 @@ struct LeaderboardView: View {
                     .transition(.opacity)
             }
 
-            Button("Jogar", action: play)
+            Button("Play", action: play)
                 .buttonStyle(.keycap)
 
-            Button("Início", action: goHome)
+            Button("Home", action: goHome)
                 .buttonStyle(.glass)
 
             if !store.entries.isEmpty {
-                Button("Limpar pontuações") { isConfirmingClear = true }
+                Button("Clear scores") { isConfirmingClear = true }
                     .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.85))
                     .padding(.top, 4)
@@ -40,13 +40,13 @@ struct LeaderboardView: View {
             }
         }
         .multilineTextAlignment(.center)
-        .alert("Limpar todas as pontuações?", isPresented: $isConfirmingClear) {
-            Button("Limpar", role: .destructive) {
+        .alert("Clear all scores?", isPresented: $isConfirmingClear) {
+            Button("Clear", role: .destructive) {
                 withAnimation(Theme.screenAnimation) { store.clear() }
             }
-            Button("Cancelar", role: .cancel) {}
+            Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Não é possível recuperá-las.")
+            Text("They can't be recovered.")
         }
     }
 
@@ -80,11 +80,15 @@ private struct ScoreRow: View {
         HStack(spacing: 12) {
             Text("\(position).")
                 .frame(minWidth: 32, alignment: .leading)
+            Image(systemName: (entry.topic ?? .technology).symbol)
+                .font(.subheadline)
+                .frame(width: 24)
+                .accessibilityHidden(true)
             Text(entry.name)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
             Spacer()
-            Text(Theme.pointsText(entry.score))
+            Text("\(entry.score) points")
                 .monospacedDigit()
         }
         .font(.headline)
